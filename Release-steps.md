@@ -1,4 +1,5 @@
 * Update parameters.tex in doc/manual to the latest input parameters.
+* Check gcc compilation on caen machine.
 * Merge publicGithubDevelop into release branch via PR.
 * Do release testing- make fixes in bugFix branch off release and merge into both 
   release and publicGithubDevelop branch.
