@@ -8,4 +8,5 @@
   release and publicGithubDevelop branch.
 * Tag the release branch with the version number and update the tarball link in
   the website.
+* Finally, make sure pubicGithubDevelop branch in bitbucket is synchronized with publicGithubDevelop branch in github repo.
  
