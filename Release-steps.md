@@ -1,4 +1,4 @@
-* Update parameters.tex in doc/manual to the latest input parameters.
+* Update parameters.tex in doc/manual to the latest input parameters. Use :g/it Value/d to remove all lines with that pattern.
 * Check gcc compilation on caen machine.
 * Update version in version file, Doxyfile, welcome message and doc/manual/manual.tex. 
 * Compile manual.tex and update manual-current-release.pdf in manual branch
