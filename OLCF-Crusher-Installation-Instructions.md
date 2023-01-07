@@ -32,4 +32,26 @@
   cmake -DCMAKE_CXX_STANDARD=14 -DCMAKE_CXX_FLAGS="-march=native -std=c++14" -DCMAKE_C_FLAGS="-march=native -std=c++14" -DDEAL_II_ALLOW_PLATFORM_INTROSPECTION=OFF -DDEAL_II_WITH_TASKFLOW=OFF -DCMAKE_BUILD_TYPE=Release -DDEAL_II_CXX_FLAGS_RELEASE="-O2" -DCMAKE_C_COMPILER=cc -DCMAKE_CXX_COMPILER=CC -DCMAKE_Fortran_COMPILER=ftn -DMPI_C_COMPILER=cc -DMPI_CXX_COMPILER=CC -DDEAL_II_WITH_TBB=OFF -DDEAL_II_COMPONENT_EXAMPLES=OFF -DDEAL_II_WITH_MPI=ON -DDEAL_II_WITH_64BIT_INDICES=ON -DP4EST_DIR="/ccs/proj/mat187/dsambit/softwareDFTFEGcc/p4est/install" -DDEAL_II_WITH_LAPACK=ON -DLAPACK_DIR="/sw/crusher/spack-envs/base/opt/cray-sles15-zen3/gcc-11.2.0/openblas-0.3.17-fip547hyhcrii2xgj5rmge3oyxgnfhkp;/ccs/proj/mat187/dsambit/softwareDFTFEGcc/netlib-lapack/install" -DLAPACK_FOUND=true -DLAPACK_LIBRARIES="/sw/crusher/spack-envs/base/opt/cray-sles15-zen3/gcc-11.2.0/openblas-0.3.17-fip547hyhcrii2xgj5rmge3oyxgnfhkp/lib/libopenblas.so;/ccs/proj/mat187/dsambit/softwareDFTFEGcc/netlib-lapack/install/lib64/liblapack.so" -DSCALAPACK_DIR="/ccs/proj/mat187/dsambit/softwareDFTFEGcc/scalapack/installopenblas" -DSCALAPACK_LIBRARIES="/ccs/proj/mat187/dsambit/softwareDFTFEGcc/scalapack/installopenblas/lib/libscalapack.so" -DCMAKE_INSTALL_PREFIX=/ccs/proj/mat187/dsambit/softwareDFTFEGcc/dealii/installopenblas ../dealii
 
 * Finally for installation of DFT-FE use helpers/Crusher/setupUserCrusher.sh as the template
+
+* Example jobscript on Crusher:
+
+#!/bin/bash
+#SBATCH -A MAT187_crusher
+#SBATCH -J mo6x
+#SBATCH -t 00:10:00
+#SBATCH -p batch
+#SBATCH -N 1
+#SBATCH --gpus-per-node=8
+#SBATCH --ntasks-per-gpu=1
+#SBATCH --gpu-bind=closest
+
+export OMP_NUM_THREADS=1
+export MPICH_OFI_NIC_POLICY=NUMA
+
+export MPICH_GPU_SUPPORT_ENABLED=1
+export PE_MPICH_GTL_DIR_amd_gfx90a="-L${CRAY_MPICH_ROOTDIR}/gtl/lib"
+export PE_MPICH_GTL_LIBS_amd_gfx90a="-lmpi_gtl_hsa"
+
+srun -n 8 -c 7   ./dftfe parameterFileGPU.prm > output
+
   
