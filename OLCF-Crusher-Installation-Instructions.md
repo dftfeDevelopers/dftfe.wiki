@@ -37,19 +37,29 @@
 
  #!/bin/bash
  #SBATCH -A MAT187_crusher
+
  #SBATCH -J mo6x
+
  #SBATCH -t 00:10:00
+
  #SBATCH -p batch
+
  #SBATCH -N 1
+
  #SBATCH --gpus-per-node=8
+
  #SBATCH --ntasks-per-gpu=1
+
  #SBATCH --gpu-bind=closest
 
  export OMP_NUM_THREADS=1
+
  export MPICH_OFI_NIC_POLICY=NUMA
 
  export MPICH_GPU_SUPPORT_ENABLED=1 
+
  export PE_MPICH_GTL_DIR_amd_gfx90a="-L${CRAY_MPICH_ROOTDIR}/gtl/lib"
+
  export PE_MPICH_GTL_LIBS_amd_gfx90a="-lmpi_gtl_hsa"
 
  srun -n 8 -c 7   ./dftfe parameterFileGPU.prm > output
