@@ -40,7 +40,7 @@
 
   cmake -DCMAKE_CXX_STANDARD=14 -DCMAKE_CXX_FLAGS="-march=native -std=c++14" -DCMAKE_C_FLAGS="-march=native -std=c++14" -DDEAL_II_ALLOW_PLATFORM_INTROSPECTION=OFF -DDEAL_II_WITH_TASKFLOW=OFF -DCMAKE_BUILD_TYPE=Release -DDEAL_II_CXX_FLAGS_RELEASE="-O2" -DCMAKE_C_COMPILER=cc -DCMAKE_CXX_COMPILER=CC -DCMAKE_Fortran_COMPILER=ftn -DMPI_C_COMPILER=cc -DMPI_CXX_COMPILER=CC -DDEAL_II_WITH_TBB=OFF -DDEAL_II_COMPONENT_EXAMPLES=OFF -DDEAL_II_WITH_MPI=ON -DDEAL_II_WITH_64BIT_INDICES=ON -DP4EST_DIR="/ccs/proj/mat187/dsambit/softwareDFTFEGcc/p4est/install" -DDEAL_II_WITH_LAPACK=ON -DLAPACK_DIR="/sw/crusher/spack-envs/base/opt/cray-sles15-zen3/gcc-11.2.0/openblas-0.3.17-fip547hyhcrii2xgj5rmge3oyxgnfhkp;/ccs/proj/mat187/dsambit/softwareDFTFEGcc/netlib-lapack/install" -DLAPACK_FOUND=true -DLAPACK_LIBRARIES="/sw/crusher/spack-envs/base/opt/cray-sles15-zen3/gcc-11.2.0/openblas-0.3.17-fip547hyhcrii2xgj5rmge3oyxgnfhkp/lib/libopenblas.so;/ccs/proj/mat187/dsambit/softwareDFTFEGcc/netlib-lapack/install/lib64/liblapack.so" -DSCALAPACK_DIR="/ccs/proj/mat187/dsambit/softwareDFTFEGcc/scalapack/installopenblas" -DSCALAPACK_LIBRARIES="/ccs/proj/mat187/dsambit/softwareDFTFEGcc/scalapack/installopenblas/lib/libscalapack.so" -DCMAKE_INSTALL_PREFIX=/ccs/proj/mat187/dsambit/softwareDFTFEGcc/dealii/installopenblas ../dealii
 
-* Finally for installation of DFT-FE use [setupUserCrusher.sh](https://raw.githubusercontent.com/dftfeDevelopers/dftfe/publicGithubDevelop/helpers/Crusher/setupUserCrusher.sh) as the template.
+* Finally for installation of `publicGithubDevelop` branch of DFT-FE use [setupUserCrusher.sh](https://raw.githubusercontent.com/dftfeDevelopers/dftfe/publicGithubDevelop/helpers/Crusher/setupUserCrusher.sh) as the template.
   Then do
   $ mkdir build 
   $ cd build
