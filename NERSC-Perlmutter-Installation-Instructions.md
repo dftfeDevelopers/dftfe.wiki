@@ -13,8 +13,8 @@ Note the configuration line for libxc below:
 ```
 ./configure --prefix=/global/common/software/m3979/softwaresDFTFE/libxc/install CC=cc CXX=CC FC=ftn CFLAGS="-O2 -fPIC" FCFLAGS="-O2 -fPIC" CXXFLAGS="-O2 -fPIC" --host=x86_64
 ```
-* Install openblas latest release version
-* Install netlib-lapack latest release version
+* Install openblas latest release version (or load module if available)
+* Install netlib-lapack latest release version (or load module if available)
 * Install netlib-scalapack 2.2.0 version linking to openblas. Please remember to use -fallow-argument-mismatch for CMAKE_Fortran_FLAGS to avoid compilation issues.
 
 * Install ELPA latest version (elpa-2022.11.001) with NVIDIA GPU support:
