@@ -1,10 +1,10 @@
-*  
+*  DFT-FE and its dependencies requires GNU and NVCC compilers as well as as MPI library
 ```   
    module load PrgEnv-gnu
    module load cudatoolkit
    module unload cray-libsci/21.08.1.2
    module load cmake
-   module load nccl
+   module load nccl (optional)
 ```
 
 
