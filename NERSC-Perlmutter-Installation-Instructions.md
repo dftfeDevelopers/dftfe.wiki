@@ -20,8 +20,9 @@ Note the configuration line for libxc below:
 * Install ELPA latest version (elpa-2022.11.001) with NVIDIA GPU support:
    
    Use the following as a template:
-   append to LD_LIBRARY_PATH the library directorires of Scalapack, openblas and netlib-lapack's installations
 ```
+append to LD_LIBRARY_PATH the library directorires of Scalapack, openblas and netlib-lapack's installations
+
 ../configure --enable-option-checking=fatal FC=ftn CC=cc FCFLAGS="-ffree-line-length-none -O2 -fPIC -march=znver3" CFLAGS="-O2 -fPIC -march=znver3" --enable-nvidia-gpu --enable-gpu-streams=nvidia --with-NVIDIA-GPU-compute-capability="sm_80" --prefix="/global/common/software/m3916/softwareDFTFE/elpa/install_elpa-2022.11.001" --with-cuda-path="$CUDA_HOME" --with-cuda-sdk-path="$CUDA_HOME" LDFLAGS="-L$scalapack_libpath -lscalapack -L$openblas_libpath -lopenblas -L$netlib_lapack_libpath -llapack"  --disable-avx512 --enable-c-tests=no --enable-cpp-tests=no --with-NVIDIA-gpu-support-only --without-threading-support-check-during-build
 ```
 * Install dealii from https://github.com/dftfeDevelopers/dealii using the dealiiCustomizedCUDAReleaseA100 branch.
@@ -32,7 +33,7 @@ Note the configuration line for libxc below:
   cmake -DCMAKE_CXX_STANDARD=14 -DCMAKE_CXX_FLAGS="-march=native -std=c++14" -DCMAKE_C_FLAGS="-march=native -std=c++14" -DDEAL_II_ALLOW_PLATFORM_INTROSPECTION=OFF -DDEAL_II_WITH_TASKFLOW=OFF -DCMAKE_BUILD_TYPE=Release -DDEAL_II_CXX_FLAGS_RELEASE="-O2" -DCMAKE_C_COMPILER=cc -DCMAKE_CXX_COMPILER=CC -DCMAKE_Fortran_COMPILER=ftn -DMPI_C_COMPILER=cc -DMPI_CXX_COMPILER=CC -DDEAL_II_WITH_TBB=OFF -DDEAL_II_COMPONENT_EXAMPLES=OFF -DDEAL_II_WITH_MPI=ON -DDEAL_II_WITH_64BIT_INDICES=ON -DP4EST_DIR="p4est_installation_dir_path" -DDEAL_II_WITH_LAPACK=ON -DLAPACK_DIR="$openblas_installation_dir_path;$netlib_lapack_installation_dir_path" -DLAPACK_FOUND=true -DLAPACK_LIBRARIES="openblas_libpath/libopenblas.so;netlib_lapack_libpath/liblapack.so" -DSCALAPACK_DIR="scalapack_installation_dir_path" -DSCALAPACK_LIBRARIES="scalapack_libpath/libscalapack.so" -DCMAKE_INSTALL_PREFIX=dealii_install_path ../dealii
 ```
 
-* Finally for installation of `publicGithubDevelop` branch of DFT-FE use [setupUserCrusher.sh](https://github.com/dftfeDevelopers/dftfe/blob/publicGithubDevelop/helpers/NERSCPerlmutter/setupUserPerlmutterNoPetsc.sh) as the template  to create a setup.sh file in the DFT-FE source directory (which has the CMakeLists.txt). Then do
+* Finally for installation of `publicGithubDevelop` branch of DFT-FE use the following [setup.sh](https://github.com/dftfeDevelopers/dftfe/blob/publicGithubDevelop/helpers/NERSCPerlmutter/setupUserPerlmutterNoPetsc.sh) as a template  to create a setup.sh file in the DFT-FE source directory (which has the CMakeLists.txt). Then do
 ```
   $ mkdir build (this can be created anywhere)
   $ cd build
