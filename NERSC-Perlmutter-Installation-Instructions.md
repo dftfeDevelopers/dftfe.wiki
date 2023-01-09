@@ -19,16 +19,13 @@
 * Install alglib, libxc, spglib and p4est using the typical route (cf. [manual-develop](https://www.google.com/url?q=https%3A%2F%2Fgithub.com%2FdftfeDevelopers%2Fdftfe%2Fraw%2Fmanual%2Fmanual-develop.pdf&sa=D&sntz=1&usg=AOvVaw1vmBHuFTgT9rRBoSiytVfJ))
 * Install netlib-lapack
 * Install netlib-scalapack 2.2.0 version linking to openblas
-* Install RCCL (https://github.com/ROCmSoftwarePlatform/rccl):
-    
-    Use the following configure line:
-    cmake -DCMAKE_CXX_COMPILER=${ROCM_PATH}/bin/hipcc -DCMAKE_CXX_FLAGS="-I${MPICH_DIR}/include -I${ROCM_PATH}/include" -DCMAKE_SHARED_LINKER_FLAGS="-L${ROCM_PATH}/lib -lamdhip64 -L${MPICH_DIR}/lib -lmpi -L${CRAY_MPICH_ROOTDIR}/gtl/lib -lmpi_gtl_hsa" -DCMAKE_BUILD_TYPE=Release  -DCMAKE_PREFIX_PATH="$ROCM_PATH;${MPICH_DIR}" ../
+
 * Install ELPA latest version (elpa-2022.11.001) with NVIDIA GPU support:
    
    Use the following as a template:
-   set LD_LIBRARY_PATH for Scalapack, libflame and blis
+   set LD_LIBRARY_PATH for Scalapack and openblas's library directories
 
-../configure --enable-option-checking=fatal FC=ftn CC=cc FCFLAGS="-ffree-line-length-none -O2 -fPIC -march=znver3" CFLAGS="-O2 -fPIC -march=znver3" --enable-nvidia-gpu --enable-gpu-streams=nvidia --with-NVIDIA-GPU-compute-capability="sm_80" --prefix="/global/common/software/m3916/softwareDFTFE/elpa/install_elpa-2022.11.001" --with-cuda-path="$CUDA_HOME" --with-cuda-sdk-path="$CUDA_HOME" LDFLAGS="-L/global/common/software/m3916/softwareDFTFE/netlib-scalapack/install/lib -lscalapack -L/global/common/software/m3916/softwareDFTFE/blis/installNew/lib -lblis -L/global/common/software/m3916/softwareDFTFE/libflame/installNew/lib -lflame" --disable-sse --disable-sse-assembly --disable-avx --disable-avx2 --disable-avx512 --enable-c-tests=no --enable-cpp-tests=no --with-NVIDIA-gpu-support-only --without-threading-support-check-during-build
+../configure --enable-option-checking=fatal FC=ftn CC=cc FCFLAGS="-ffree-line-length-none -O2 -fPIC -march=znver3" CFLAGS="-O2 -fPIC -march=znver3" --enable-nvidia-gpu --enable-gpu-streams=nvidia --with-NVIDIA-GPU-compute-capability="sm_80" --prefix="/global/common/software/m3916/softwareDFTFE/elpa/install_elpa-2022.11.001" --with-cuda-path="$CUDA_HOME" --with-cuda-sdk-path="$CUDA_HOME" LDFLAGS="-L$scalapack_lib_path -lscalapack -L$openblas_libpath -lopenblas"  --disable-avx512 --enable-c-tests=no --enable-cpp-tests=no --with-NVIDIA-gpu-support-only --without-threading-support-check-during-build
 
 * Install dealii from https://github.com/dftfeDevelopers/dealii using the dealiiCustomizedCUDARelease branch.
 
