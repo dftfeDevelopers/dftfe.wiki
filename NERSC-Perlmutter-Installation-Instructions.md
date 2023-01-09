@@ -23,16 +23,12 @@
     
     Use the following configure line:
     cmake -DCMAKE_CXX_COMPILER=${ROCM_PATH}/bin/hipcc -DCMAKE_CXX_FLAGS="-I${MPICH_DIR}/include -I${ROCM_PATH}/include" -DCMAKE_SHARED_LINKER_FLAGS="-L${ROCM_PATH}/lib -lamdhip64 -L${MPICH_DIR}/lib -lmpi -L${CRAY_MPICH_ROOTDIR}/gtl/lib -lmpi_gtl_hsa" -DCMAKE_BUILD_TYPE=Release  -DCMAKE_PREFIX_PATH="$ROCM_PATH;${MPICH_DIR}" ../
-* Install ELPA latest version (elpa-2022.11.001) with AMD GPU support:
+* Install ELPA latest version (elpa-2022.11.001) with NVIDIA GPU support:
    
    Use the following as a template:
-   export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/ccs/proj/mat187/dsambit/softwareDFTFEGcc/scalapack/installopenblas/lib
+   set LD_LIBRARY_PATH for Scalapack, libflame and blis
 
-   export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/ccs/proj/mat187/dsambit/softwareDFTFEGcc/netlib-lapack/install/lib64
-
-   export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$ROCM_PATH/lib:$ROCM_PATH/hip/lib:$ROCM_PATH/lib:$ROCM_PATH/rocblas/lib
-
-  ../configure CXX=hipcc CC=hipcc FC=ftn FCFLAGS="-march=znver3 -O2 -fPIC" CFLAGS="-march=znver3 -fPIC -O2 -I${ROCM_PATH}/include -I${ROCM_PATH}/hip/include -I${ROCM_PATH}/hipcub/include -I${ROCM_PATH}/rocblas/include  --amdgpu-target=gfx90a -I${MPICH_DIR}/include" CXXFLAGS="-march=znver3 -std=c++14 -I${ROCM_PATH}/include -fPIC -O2 -I${ROCM_PATH}/hip/include -I${ROCM_PATH}/hipcub/include -I${ROCM_PATH}/rocblas/include --amdgpu-target=gfx90a -I${MPICH_DIR}/include" --enable-amd-gpu --enable-gpu-streams=amd --prefix=/ccs/proj/mat187/dsambit/softwareDFTFEGcc/elpa/installgpuhipcubopenblas LIBS="-L${ROCM_PATH}/lib -lamdhip64 -L${ROCM_PATH}/rocblas/lib -lrocblas -L${MPICH_DIR}/lib -lmpi -L${CRAY_MPICH_ROOTDIR}/gtl/lib -lmpi_gtl_hsa -L/ccs/proj/mat187/dsambit/softwareDFTFEGcc/scalapack/installopenblas/lib -lscalapack -L/sw/crusher/spack-envs/base/opt/cray-sles15-zen3/gcc-11.2.0/openblas-0.3.17-fip547hyhcrii2xgj5rmge3oyxgnfhkp/lib -lopenblas -L/ccs/proj/mat187/dsambit/softwareDFTFEGcc/netlib-lapack/install/lib64 -llapack" --disable-sse --disable-sse-assembly --disable-avx --disable-avx2 --disable-avx512 --enable-c-tests=no --enable-option-checking=fatal --enable-shared --enable-cpp-tests=no --enable-hipcub
+../configure --enable-option-checking=fatal FC=ftn CC=cc FCFLAGS="-ffree-line-length-none -O2 -fPIC -march=znver3" CFLAGS="-O2 -fPIC -march=znver3" --enable-nvidia-gpu --enable-gpu-streams=nvidia --with-NVIDIA-GPU-compute-capability="sm_80" --prefix="/global/common/software/m3916/softwareDFTFE/elpa/install_elpa-2022.11.001" --with-cuda-path="$CUDA_HOME" --with-cuda-sdk-path="$CUDA_HOME" LDFLAGS="-L/global/common/software/m3916/softwareDFTFE/netlib-scalapack/install/lib -lscalapack -L/global/common/software/m3916/softwareDFTFE/blis/installNew/lib -lblis -L/global/common/software/m3916/softwareDFTFE/libflame/installNew/lib -lflame" --disable-sse --disable-sse-assembly --disable-avx --disable-avx2 --disable-avx512 --enable-c-tests=no --enable-cpp-tests=no --with-NVIDIA-gpu-support-only --without-threading-support-check-during-build
 
 * Install dealii from https://github.com/dftfeDevelopers/dealii using the dealiiCustomizedCUDARelease branch.
 
