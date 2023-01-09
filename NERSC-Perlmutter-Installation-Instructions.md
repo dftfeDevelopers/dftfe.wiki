@@ -2,7 +2,7 @@
 ```   
    module load PrgEnv-gnu
    module load cudatoolkit
-   module unload cray-libsci/21.08.1.2
+   module unload cray-libsci/21.08.1.2 (we find openblas to be more faster)
    module load cmake
    module load nccl (optional)
 ```
