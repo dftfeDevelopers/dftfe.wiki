@@ -10,7 +10,9 @@
 
 * Install alglib, libxc, spglib and p4est using the typical route (cf. [manual-develop](https://www.google.com/url?q=https%3A%2F%2Fgithub.com%2FdftfeDevelopers%2Fdftfe%2Fraw%2Fmanual%2Fmanual-develop.pdf&sa=D&sntz=1&usg=AOvVaw1vmBHuFTgT9rRBoSiytVfJ))
 Note the configuration line for libxc below:
+```
 ./configure --prefix=/global/common/software/m3979/softwaresDFTFE/libxc/install CC=cc CXX=CC FC=ftn CFLAGS="-O2 -fPIC" FCFLAGS="-O2 -fPIC" CXXFLAGS="-O2 -fPIC" --host=x86_64
+```
 * Install netlib-lapack
 * Install netlib-scalapack 2.2.0 version linking to openblas
 
