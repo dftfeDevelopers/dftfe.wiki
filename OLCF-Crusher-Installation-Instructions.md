@@ -2,13 +2,15 @@
 
    module load craype-accel-amd-gfx90a
 
-   module load rocm
+   module load rocm/5.4.0
 
    module load cmake
 
    module load openblas/0.3.17
 
    module unload cray-libsci
+
+   module swap cray-mpich/8.1.17 cray-mpich/8.1.23
 
    export MPICH_GPU_SUPPORT_ENABLED=1
 
@@ -17,6 +19,9 @@
    export PE_MPICH_GTL_LIBS_amd_gfx90a="-lmpi_gtl_hsa"
 
 * Install alglib, libxc, spglib and p4est using the typical route (cf. [manual](https://www.google.com/url?q=https%3A%2F%2Fgithub.com%2FdftfeDevelopers%2Fdftfe%2Fraw%2Fmanual%2Fmanual-develop.pdf&sa=D&sntz=1&usg=AOvVaw1vmBHuFTgT9rRBoSiytVfJ))
+
+Use the following [p4est-setup.sh](https://github.com/dftfeDevelopers/dftfe/blob/publicGithubDevelop/helpers/NERSCPerlmutter/p4est-setup.sh) for installation of p4est using the instructions provided in the manual.
+
 * Install netlib-lapack
 * Install netlib-scalapack 2.2.0 version linking to openblas
 * Install RCCL (https://github.com/ROCmSoftwarePlatform/rccl):
