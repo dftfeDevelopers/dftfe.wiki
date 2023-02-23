@@ -6,8 +6,6 @@
 
    module load cmake
 
-   module load openblas/0.3.17
-
    module unload cray-libsci
 
    module swap cray-mpich/8.1.17 cray-mpich/8.1.23
@@ -24,10 +22,7 @@ Use the following [p4est-setup.sh](https://github.com/dftfeDevelopers/dftfe/blob
 
 * Install netlib-lapack
 * Install netlib-scalapack 2.2.0 version linking to openblas
-* Install RCCL (https://github.com/ROCmSoftwarePlatform/rccl):
-    
-    Use the following configure line:
-    cmake -DCMAKE_CXX_COMPILER=${ROCM_PATH}/bin/hipcc -DCMAKE_CXX_FLAGS="-I${MPICH_DIR}/include -I${ROCM_PATH}/include" -DCMAKE_SHARED_LINKER_FLAGS="-L${ROCM_PATH}/lib -lamdhip64 -L${MPICH_DIR}/lib -lmpi -L${CRAY_MPICH_ROOTDIR}/gtl/lib -lmpi_gtl_hsa" -DCMAKE_BUILD_TYPE=Release  -DCMAKE_PREFIX_PATH="$ROCM_PATH;${MPICH_DIR}" ../
+
 * Install ELPA latest version (elpa-2022.11.001) with AMD GPU support:
    
    Use the following as a template:
